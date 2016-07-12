@@ -1,0 +1,22 @@
+## Cluster structure
+![Cluster structure](https://github.com/valor-software/dynhap/blob/master/doc/img/CLUSTER1.png)
+
+## Description
+
+  Docker containers are hosted on EC2 instances, that properly configured to act as instances of cluster.
+Each ECS cluster has item, named `Service`.
+
+`Service` is responsible for keeping desired count of containers running.
+(Containers are configured as ECS `Tasks`).
+
+We can (and we do) configure `autoscaling` activity of `ECS` service. This activity is related to count of running containers only ( *not EC2 instances* )
+
+For `EC2` instances `autoscaling` one have to be configured in [EC2 Console](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:id=EC2ContainerService-ws-test-EcsInstanceAsg-1M3FXAEMOSSJ7;view=details)
+
+`EC2 autoscaling` uses [Launch configurations](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#LaunchConfigurations:) for creation of new `EC2 instances`
+
+Both, `ECS Service autoscaling` and `EC2 Autoscaling` use [CloudWatch Alarms](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#alarm:alarmFilter=ANY) to trigger actions (scale up and down).
+
+**NOTE: `ECS Service` can be scaled up only if there is enough `EC2` capacity**
+
+Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
