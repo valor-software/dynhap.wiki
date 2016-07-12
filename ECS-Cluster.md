@@ -22,4 +22,4 @@ Both, `ECS Service autoscaling` and `EC2 Autoscaling` use [CloudWatch Alarms](ht
 
 Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 
-[Elastic IP](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Addresses:sort=publicIp) allows us to have one `external` internet address, which can be simply associated/reassociated with any `EC2` instance.
+[Elastic IP](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Addresses:sort=publicIp) allows to have one `external` ip address and simply associate/reassociate it with any `EC2` instance.
