@@ -23,3 +23,17 @@ Both, `ECS Service autoscaling` and `EC2 Autoscaling` use [CloudWatch Alarms](ht
 Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 
 [Elastic IP](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Addresses:sort=publicIp) allows to have one `external` ip address and simply associate/reassociate it with any `EC2` instance.
+
+[ECR](https://console.aws.amazon.com/ecs/home?region=us-east-1#/repositories) is a secure Amazon registry for `docker images`. In this guide we'll use it to store images for `ECS tasks`.
+## Configuring new cluster. Steps.
+
+* create `ECS` cluster
+* create `VPC` or use existing
+* create `launch configuration`
+* create `ECR repository`, upload `docker image`
+* crete `ECS task`
+* create `ECS service`
+* create `cloud formation` `alarms`
+* configure `ECS service` `autoscaling policies`
+* create `EC2 autoscaling group`
+* create and associate `Elastic IP`
