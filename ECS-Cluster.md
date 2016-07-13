@@ -72,6 +72,6 @@ If you've chosen `wizard` way, **NOTE** that you'll edit or recreate:
 * edit `EC2 autoscaling group`
 * create `Elastic IP`
 
-Deletion of cluster, created by **wizard** will remove all created resource.
+Deletion of cluster, created by **wizard** will remove all created resource.<br/>
 Deletion of cluster, created by **Second** method **will not delete** all those scaling groups, launch configurations etc.
 ______________________________________________________________________
