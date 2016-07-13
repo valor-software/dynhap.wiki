@@ -32,7 +32,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 
 There are two ways to create `ECS` cluster.
 
-* **First**: [ECS wizard](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun)
+* ### First: [ECS wizard](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun)
 
   Wizard will create:
   * `ECS` Cluster
@@ -50,7 +50,7 @@ There are two ways to create `ECS` cluster.
   * `Autoscaling group`
   * `Launch configuration`
 
-* **Second**:  Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)
+* ### Second:  Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)
 
   This will create only `ECS cluster`. Other related resources you've to create yourself.
 
@@ -65,6 +65,7 @@ There are two ways to create `ECS` cluster.
     * `EC2 autoscaling group`
     * create `Elastic IP` and associate with
 
+_____________________________________________________________________
 If you've chosen `wizard` way, **NOTE** that you'll edit or recreate:
 
 * create `ECS service` `Autoscaling policies`
