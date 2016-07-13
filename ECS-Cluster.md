@@ -67,8 +67,8 @@ There are two ways to create `ECS` cluster.
 
 If you've chosen `wizard` way, **NOTE** that you'll edit or recreate:
 
-    * create `ECS service` `Autoscaling policies`
-    * recreate `EC2 launch configuration`
-    * create `Cloud watch` `alarms`
-    * edit `EC2 autoscaling group`
-    * create `Elastic IP`
+* create `ECS service` `Autoscaling policies`
+* recreate `EC2 launch configuration`
+* create `Cloud watch` `alarms`
+* edit `EC2 autoscaling group`
+* create `Elastic IP`
