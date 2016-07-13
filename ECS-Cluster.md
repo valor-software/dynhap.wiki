@@ -3,28 +3,28 @@
 
 ## General AWS provisions
 
-`Docker` containers are hosted on `EC2` instances, properly configured to act as instances of cluster.
+### Resources
+* [ECS Cluster](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters) - top ECS configuration item.
+* `Service` is responsible for keeping desired count of containers running.
+* `Containers` areconfigured as [ECS Tasks](https://console.aws.amazon.com/ecs/home?region=us-east-1#/taskDefinitions).
+* `Containers` are hosted on `EC2` instances, properly configured to act as instances of cluster.
+* `Docker images`, used to define `ECS Task` can be stored in [ECR](https://console.aws.amazon.com/ecs/home?region=us-east-1#/repositories) - provate Amazon registry for `docker images`.
 
-There is [ECS Cluster](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters) item, named `Service`.<br />
-`Service` is responsible for keeping desired count of containers running.
-(Containers are configured as `ECS` `Tasks`).
-
-We can (and we do) configure `autoscaling` activity of `ECS` service. This activity is related to count of running containers only ( *not EC2 instances* )
-
-`EC2 autoscaling` configuration is in [EC2 Console](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:id=EC2ContainerService-ws-test-EcsInstanceAsg-1M3FXAEMOSSJ7;view=details).
+### Scaling
+* `autoscaling activity of ECS cluster service`. This activity is related to count of running containers only ( *not EC2 instances* ).
+* `EC2 autoscaling` configuration is in [EC2 Console](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:id=EC2ContainerService-ws-test-EcsInstanceAsg-1M3FXAEMOSSJ7;view=details).
 It's related to count of running `EC2` instances and uses [Launch configurations](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#LaunchConfigurations:) for provisioning and configuring new `EC2 instances`
 
 Both, `ECS Service autoscaling` and `EC2 Autoscaling` use [CloudWatch Alarms](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#alarm:alarmFilter=ANY) to trigger actions (scale up and down).
 
-**NOTE: `ECS Service` can be scaled up only if there is enough `EC2` capacity to place new `Task (container)`**
-
+**NOTE: `ECS Service` can be scaled up only if there is enough `EC2` capacity to place new `Task (container)`**<br/>
 Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 
-[Elastic IP](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Addresses:sort=publicIp) allows to have one `external` ip address and simply associate/reassociate it with any `EC2` instance.
+### Networking
+* [Elastic IP](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Addresses:sort=publicIp) allows to have one `external` ip address and simply associate/reassociate it with any `EC2` instance.
 
-[ECR](https://console.aws.amazon.com/ecs/home?region=us-east-1#/repositories) is a secure Amazon registry for `docker images`. In this guide we'll use it to store images for `ECS tasks`.
+* [VPC](https://console.aws.amazon.com/vpc/home?region=us-east-1#) - Virtual Private Cloud
 
-[VPC](https://console.aws.amazon.com/vpc/home?region=us-east-1#)
 
 ## Configuring new cluster. Steps.
 
