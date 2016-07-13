@@ -13,3 +13,5 @@ Both ways let you set/change configuration attributes.
 * *Storage* -> *NEXT*
 * *Security Group*: set *Create new security group* and add Reles below (or you can chose existing group if you need)  -> *REVIEW*
 * -> *CREATE*
+* Choose existing ssh key pair or create new one, set *I acknowledge that I have access...* -> *CREATE*
+* -> *CLOSE*
