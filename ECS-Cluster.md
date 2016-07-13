@@ -64,7 +64,7 @@ There are two ways to create `ECS` cluster.
     * create `Elastic IP` and associate with
 
 _____________________________________________________________________
-If you've chosen `wizard` way, **NOTE** that you'll edit or recreate:
+If you've chosen `wizard` way, **NOTE** that you have to edit or recreate:
 
 * create `ECS service` `Autoscaling policies`
 * recreate `EC2 launch configuration`
