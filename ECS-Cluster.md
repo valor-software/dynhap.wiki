@@ -33,7 +33,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 There are two ways to create `ECS` cluster.
 
 * **First**: [ECS wizard](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun)
-* **Second**:  Press `Create cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)
+* **Second**:  Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)
 
 * create `ECS` cluster
 * create `VPC` or use existing
