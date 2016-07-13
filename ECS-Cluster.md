@@ -1,20 +1,18 @@
 ## Cluster structure
 ![Cluster structure](https://github.com/valor-software/dynhap/blob/master/doc/img/CLUSTER1.png)
 
-## Common AWS description
+## General AWS provisions
 
 `Docker` containers are hosted on `EC2` instances, properly configured to act as instances of cluster.
 
-Each [ECS Cluster](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters) has an item, named `Service`.
-
+There is [ECS Cluster](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters) item, named `Service`.<br />
 `Service` is responsible for keeping desired count of containers running.
 (Containers are configured as `ECS` `Tasks`).
 
 We can (and we do) configure `autoscaling` activity of `ECS` service. This activity is related to count of running containers only ( *not EC2 instances* )
 
-For `EC2` instances `autoscaling` has to be configured in [EC2 Console](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:id=EC2ContainerService-ws-test-EcsInstanceAsg-1M3FXAEMOSSJ7;view=details)
-
-`EC2 autoscaling` uses [Launch configurations](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#LaunchConfigurations:) for creation of new `EC2 instances`
+`EC2 autoscaling` configuration is in [EC2 Console](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:id=EC2ContainerService-ws-test-EcsInstanceAsg-1M3FXAEMOSSJ7;view=details).
+It's related to count of running `EC2` instances and uses [Launch configurations](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#LaunchConfigurations:) for provisioning and configuring new `EC2 instances`
 
 Both, `ECS Service autoscaling` and `EC2 Autoscaling` use [CloudWatch Alarms](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#alarm:alarmFilter=ANY) to trigger actions (scale up and down).
 
