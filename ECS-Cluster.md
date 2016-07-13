@@ -14,8 +14,6 @@ We can (and we do) configure `autoscaling` activity of `ECS` service. This activ
 
 For `EC2` instances `autoscaling` has to be configured in [EC2 Console](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:id=EC2ContainerService-ws-test-EcsInstanceAsg-1M3FXAEMOSSJ7;view=details)
 
-[VPC](https://console.aws.amazon.com/vpc/home?region=us-east-1#)
-
 `EC2 autoscaling` uses [Launch configurations](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#LaunchConfigurations:) for creation of new `EC2 instances`
 
 Both, `ECS Service autoscaling` and `EC2 Autoscaling` use [CloudWatch Alarms](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#alarm:alarmFilter=ANY) to trigger actions (scale up and down).
