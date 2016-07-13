@@ -54,13 +54,13 @@ There are two ways to create `ECS` cluster.
 
   This will create only `ECS cluster`. Other related resources you've to create yourself.
 
-* create `ECS` cluster
-* create `VPC` or use existing
-* create `launch configuration`
-* create `ECR repository`, upload `docker image`
-* crete `ECS task`
-* create `ECS service`
-* create `cloud formation` `alarms`
-* configure `ECS service` `autoscaling policies`
-* create `EC2 autoscaling group`
-* create and associate `Elastic IP`
+  Specificaly:
+    * `VPC` **or** use existing
+    * `launch configuration`
+    * `ECR repository`, upload `docker image`
+    * `ECS task`
+    * `ECS service`
+    *  create `cloud watch` `alarms`
+    * `ECS service` `autoscaling policies`
+    * `EC2 autoscaling group`
+    * create and associate `Elastic IP`
