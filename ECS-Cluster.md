@@ -31,20 +31,20 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 
 ## What.
 
-  * `VPC` **or** use existing: [creation guide](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), [getting started](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide), [user guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide)
-  * `ECS Cluster`: [creation](#there-are-2-ways-to-create-ecs-cluster)
-  * `EC2 launch configuration`: [creation guide](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-launch-config.html), [another one for pain lovers](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-lc-with-instanceID.html), [overview](http://docs.aws.amazon.com/autoscaling/latest/userguide/LaunchConfiguration.html)
-  * `ECR repository`, upload `docker image`: [docs](http://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)
-  * `ECS task`: [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-task-definition.html)
-  * `ECS service`: [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-service.html)
-  *  create `cloud watch` `alarms`: [overview](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html), [creation](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/AlarmThatSendsEmail.html)
-  * `ECS service` `autoscaling policies`: [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_autoscaling_tutorial.html#sas-tutorial-configure-autoscaling)
-  * `EC2 autoscaling group`: [docs](http://docs.aws.amazon.com/autoscaling/latest/userguide/WhatIsAutoScaling.html), [creation](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-asg.html)
-  * create `Elastic IP` and associate with: [docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html), [allocation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating), [association](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-associating)
+  * `VPC` **or** use existing: ([creation guide](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), [getting started](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide), [user guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide))
+  * `ECS Cluster`: ([creation](#there-are-2-ways-to-create-ecs-cluster))
+  * `EC2 launch configuration`: ([creation guide](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-launch-config.html), [another one for pain lovers](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-lc-with-instanceID.html), [overview](http://docs.aws.amazon.com/autoscaling/latest/userguide/LaunchConfiguration.html))
+  * `ECR repository`, upload `docker image`: ([docs](http://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html))
+  * `ECS task`: ([docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-task-definition.html))
+  * `ECS service`: ([docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-service.html))
+  *  create `cloud watch` `alarms`: ([overview](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html), [creation](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/AlarmThatSendsEmail.html))
+  * `ECS service` `autoscaling policies`: ([docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_autoscaling_tutorial.html#sas-tutorial-configure-autoscaling))
+  * `EC2 autoscaling group`: ([docs](http://docs.aws.amazon.com/autoscaling/latest/userguide/WhatIsAutoScaling.html), [creation](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-asg.html))
+  * create `Elastic IP` and associate with: ([docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html), [allocation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating), [association](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-associating))
 
 ### There are 2 ways to create ECS cluster:
 
-* [ECS wizard](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun): [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_GetStarted.html)<br/>
+* [ECS wizard](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun): ([docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ECS_GetStarted.html))<br/>
   Wizard will create:
   * `ECS` Cluster
   * `ECS` Service
@@ -70,7 +70,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 
     Deletion of cluster, created by **wizard** will remove all created resource.
 
-* Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters): [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create_cluster.html)<br/>
+* Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters) ([docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create_cluster.html))<br/>
   This will create **ONLY** `ECS Cluster` item. No services, tasks, instances etc. You have to create them yourself.
 
   Deletion of cluster, created this way **will not delete** all those scaling groups, launch configurations etc.
