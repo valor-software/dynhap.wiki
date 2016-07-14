@@ -9,7 +9,7 @@
 * `Service` is responsible for keeping desired count of containers running.
 * `Containers` areconfigured as [ECS Tasks](https://console.aws.amazon.com/ecs/home?region=us-east-1#/taskDefinitions).
 * `Containers` are hosted on `EC2` instances, properly configured to act as instances of cluster.
-* `Docker images`, used to define `ECS Task` can be stored in [ECR](https://console.aws.amazon.com/ecs/home?region=us-east-1#/repositories) - provate Amazon registry.
+* `Docker images`, used to define `ECS Task` can be stored in [ECR](https://console.aws.amazon.com/ecs/home?region=us-east-1#/repositories) - private Amazon registry.
 
 ### Scaling
 
