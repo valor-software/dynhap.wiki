@@ -53,13 +53,13 @@ There are two ways to create `ECS` cluster.
   This will create only `ECS cluster`. Other related resources you've to create yourself.
 
   Specificaly:
-    * `VPC` **or** use existing
-    * `EC2 launch configuration`
-    * `ECR repository`, upload `docker image`
-    * `ECS task`
-    * `ECS service`
-    *  create `cloud watch` `alarms`
-    * `ECS service` `autoscaling policies`
+    * `VPC` **or** use existing: [creation guide](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), [getting started](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide), [user guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide)
+    * `EC2 launch configuration`: [creation guide](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-launch-config.html), [another one for pain lovers](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-lc-with-instanceID.html), [overview](http://docs.aws.amazon.com/autoscaling/latest/userguide/LaunchConfiguration.html)
+    * `ECR repository`, upload `docker image`: [docs](http://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)
+    * `ECS task`: [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-task-definition.html)
+    * `ECS service`: [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-service.html)
+    *  create `cloud watch` `alarms`: [overview](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html), [create](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/AlarmThatSendsEmail.html)
+    * `ECS service` `autoscaling policies`: [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_autoscaling_tutorial.html#sas-tutorial-configure-autoscaling)
     * `EC2 autoscaling group`
     * create `Elastic IP` and associate with
 
