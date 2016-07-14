@@ -75,3 +75,9 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
   This will create **ONLY** `ECS Cluster` item. No services, tasks, instances etc. You have to create them yourself.
 
   Deletion of cluster, created this way **will not delete** all those scaling groups, launch configurations etc.
+
+## Cluster configuration
+
+  In this topic we will configure two bounded cluster.
+First cluster will serve HAProxy docker container. It has no neither `ECS Service`, nor `EC2` autoscaling.
+Another on will serve web worker docker containers. All that autoscaling activities and related resources will be configured for this cluster.
