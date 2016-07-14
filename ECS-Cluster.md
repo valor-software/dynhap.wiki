@@ -60,6 +60,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
   * `Security group`
   * `Autoscaling group`
   * `Launch configuration`
+
 _____________________________________________________________________
 
   **NOTE**: you have to edit/create/recreate some items, create by wizard, because they are default:
@@ -76,5 +77,5 @@ ______________________________________________________________________
   This will create **ONLY** `ECS Cluster` item. No services, tasks, instances etc. You have to create them yourself.
 ______________________________________________________________________
 
-  Deletion of cluster, created by **Second** method **will not delete** all those scaling groups, launch configurations etc.
+  Deletion of cluster, created this way **will not delete** all those scaling groups, launch configurations etc.
 ______________________________________________________________________
