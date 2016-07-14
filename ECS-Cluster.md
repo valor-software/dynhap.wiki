@@ -26,33 +26,46 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 * [VPC](https://console.aws.amazon.com/vpc/home?region=us-east-1#) - Virtual Private Cloud
 
 
-## Configuring new cluster. Steps.
+## What.
 
 There are two ways to create `ECS` cluster.
 
 * ### First: [ECS wizard](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun)
 
-  Wizard will create:
-  * `ECS` Cluster
-  * `ECS` Service
-  * `ECS` Task definition
-  * `EC2` instances (1 by default)
-
-  Also **other resources** will be created:
-  * `CloudFormation stack`
-  * `VPC`
-  * `subnets`
-  * `Route table`
-  * `Internet gateway`
-  * `Security group`
-  * `Autoscaling group`
-  * `Launch configuration`
-
 * ### Second:  Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)
 
-  This will create only `ECS cluster`. Other related resources you've to create yourself.
+    * Create cluster.<br/>
+         2 ways:
+        * Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)
+        * [ECS wizard](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun)<br/>
+          Wizard will create:
+            Wizard will create:
+            * `ECS` Cluster
+            * `ECS` Service
+            * `ECS` Task definition
+            * `EC2` instances (1 by default)
 
-  Specificaly:
+            Also **other resources** will be created:
+            * `CloudFormation stack`
+            * `VPC`
+            * `subnets`
+            * `Route table`
+            * `Internet gateway`
+            * `Security group`
+            * `Autoscaling group`
+            * `Launch configuration`
+_____________________________________________________________________
+            **NOTE**: you have to edit/create/recreate some items, create by wizard, because they are default:<br/>
+            * create `ECS service` `Autoscaling policies`
+            * recreate `EC2 launch configuration`
+            * create `Cloud watch` `alarms`
+            * edit `EC2 autoscaling group`
+            * create `Elastic IP`
+
+            Deletion of cluster, created by **wizard** will remove all created resource.<br/>
+            Deletion of cluster, created by **Second** method **will not delete** all those scaling groups, launch configurations etc.
+______________________________________________________________________
+
     * `VPC` **or** use existing: [creation guide](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), [getting started](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide), [user guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide)
     * `EC2 launch configuration`: [creation guide](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-launch-config.html), [another one for pain lovers](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-lc-with-instanceID.html), [overview](http://docs.aws.amazon.com/autoscaling/latest/userguide/LaunchConfiguration.html)
     * `ECR repository`, upload `docker image`: [docs](http://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)
@@ -63,15 +76,3 @@ There are two ways to create `ECS` cluster.
     * `EC2 autoscaling group`: [docs](http://docs.aws.amazon.com/autoscaling/latest/userguide/WhatIsAutoScaling.html), [creation](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-asg.html)
     * create `Elastic IP` and associate with: [docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html), [allocation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating), [association](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-associating)
 
-_____________________________________________________________________
-If you've chosen `wizard` way, **NOTE** that you have to edit/create/recreate:
-
-* create `ECS service` `Autoscaling policies`
-* recreate `EC2 launch configuration`
-* create `Cloud watch` `alarms`
-* edit `EC2 autoscaling group`
-* create `Elastic IP`
-
-Deletion of cluster, created by **wizard** will remove all created resource.<br/>
-Deletion of cluster, created by **Second** method **will not delete** all those scaling groups, launch configurations etc.
-______________________________________________________________________
