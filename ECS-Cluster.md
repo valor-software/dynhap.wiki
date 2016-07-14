@@ -58,10 +58,10 @@ There are two ways to create `ECS` cluster.
     * `ECR repository`, upload `docker image`: [docs](http://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)
     * `ECS task`: [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-task-definition.html)
     * `ECS service`: [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-service.html)
-    *  create `cloud watch` `alarms`: [overview](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html), [create](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/AlarmThatSendsEmail.html)
+    *  create `cloud watch` `alarms`: [overview](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html), [creation](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/AlarmThatSendsEmail.html)
     * `ECS service` `autoscaling policies`: [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_autoscaling_tutorial.html#sas-tutorial-configure-autoscaling)
-    * `EC2 autoscaling group`
-    * create `Elastic IP` and associate with
+    * `EC2 autoscaling group`: [docs](http://docs.aws.amazon.com/autoscaling/latest/userguide/WhatIsAutoScaling.html), [creation](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-asg.html)
+    * create `Elastic IP` and associate with: [docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html), [allocation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating), [association](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-associating)
 
 _____________________________________________________________________
 If you've chosen `wizard` way, **NOTE** that you have to edit/create/recreate:
