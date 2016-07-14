@@ -29,7 +29,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 * [VPC](https://console.aws.amazon.com/vpc/home?region=us-east-1#) - Virtual Private Cloud
 
 
-## Sequence of resources creation
+## Resources creation sequence
 
   * `VPC` **or** use existing: ([creation guide](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), [getting started](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide), [user guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide))
   * `ECS Cluster`: ([creation](#there-are-2-ways-to-create-ecs-cluster))
