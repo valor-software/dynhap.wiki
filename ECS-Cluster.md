@@ -70,7 +70,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 
     Deletion of cluster, created by **wizard** will remove all created resource.
 
-* Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters): [docs](рhttp://docs.aws.amazon.com/AmazonECS/latest/developerguide/create_cluster.html)<br/>
+* Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters): [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create_cluster.html)<br/>
   This will create **ONLY** `ECS Cluster` item. No services, tasks, instances etc. You have to create them yourself.
 
   Deletion of cluster, created this way **will not delete** all those scaling groups, launch configurations etc.
