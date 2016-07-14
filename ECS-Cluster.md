@@ -32,6 +32,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 ## Resources creation sequence
 
   * `VPC` **or** use existing: ([creation guide](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), [getting started](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide), [user guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide))
+  * `Security group` (Cloud firewall) ([Basics](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html#VPCSecurityGroups), [creation](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html#CreatingSecurityGroups), [rules](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html#AddRemoveRules))
   * `ECS Cluster`: ([creation](#there-are-2-ways-to-create-ecs-cluster))
   * `EC2 launch configuration`: ([creation guide](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-launch-config.html), [another one for pain lovers](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-lc-with-instanceID.html), [overview](http://docs.aws.amazon.com/autoscaling/latest/userguide/LaunchConfiguration.html))
   * `ECR repository`, upload `docker image`: ([docs](http://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html))
