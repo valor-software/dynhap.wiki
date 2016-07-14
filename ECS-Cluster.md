@@ -4,6 +4,7 @@
 ## General AWS provisions
 
 ### Resources
+
 * [ECS Cluster](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters) - top ECS configuration item.
 * `Service` is responsible for keeping desired count of containers running.
 * `Containers` areconfigured as [ECS Tasks](https://console.aws.amazon.com/ecs/home?region=us-east-1#/taskDefinitions).
@@ -11,6 +12,7 @@
 * `Docker images`, used to define `ECS Task` can be stored in [ECR](https://console.aws.amazon.com/ecs/home?region=us-east-1#/repositories) - provate Amazon registry.
 
 ### Scaling
+
 * `autoscaling activity of ECS cluster service`. This activity is related to count of running containers only ( *not EC2 instances* ).
 * `EC2 autoscaling` configuration is in [EC2 Console](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:id=EC2ContainerService-ws-test-EcsInstanceAsg-1M3FXAEMOSSJ7;view=details).
 It's related to count of running `EC2` instances and uses [Launch configurations](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#LaunchConfigurations:) for provisioning and configuring new `EC2 instances`
@@ -21,12 +23,14 @@ Both, `ECS Service autoscaling` and `EC2 Autoscaling` use [CloudWatch Alarms](ht
 Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 
 ### Networking
+
 * [Elastic IP](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Addresses:sort=publicIp) allows to have one `external` ip address and simply associate/reassociate it with any `EC2` instance.
 
 * [VPC](https://console.aws.amazon.com/vpc/home?region=us-east-1#) - Virtual Private Cloud
 
 
 ## What.
+
   * `VPC` **or** use existing: [creation guide](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), [getting started](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide), [user guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide)
   * `ECS Cluster`
   * `EC2 launch configuration`: [creation guide](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-launch-config.html), [another one for pain lovers](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-lc-with-instanceID.html), [overview](http://docs.aws.amazon.com/autoscaling/latest/userguide/LaunchConfiguration.html)
@@ -39,36 +43,36 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
   * create `Elastic IP` and associate with: [docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html), [allocation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating), [association](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-associating)
 
 ### There are 2 ways to create ECS cluster:
-    * Create `ECS` cluster.<br/>
-        2 ways:
-        * [ECS wizard](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun)<br/>
-          Wizard will create:
-            Wizard will create:
-            * `ECS` Cluster
-            * `ECS` Service
-            * `ECS` Task definition
-            * `EC2` instances (1 by default)
 
-            Also **other resources** will be created:
-            * `CloudFormation stack`
-            * `VPC`
-            * `subnets`
-            * `Route table`
-            * `Internet gateway`
-            * `Security group`
-            * `Autoscaling group`
-            * `Launch configuration`
+* [ECS wizard](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun)<br/>
+  Wizard will create:
+  * `ECS` Cluster
+  * `ECS` Service
+  * `ECS` Task definition
+  * `EC2` instances (1 by default)
+
+  Also **other resources** will be created:
+  * `CloudFormation stack`
+  * `VPC`
+  * `subnets`
+  * `Route table`
+  * `Internet gateway`
+  * `Security group`
+  * `Autoscaling group`
+  * `Launch configuration`
 _____________________________________________________________________
-            **NOTE**: you have to edit/create/recreate some items, create by wizard, because they are default:<br/>
-            * create `ECS service` `Autoscaling policies`
-            * recreate `EC2 launch configuration`
-            * create `Cloud watch` `alarms`
-            * edit `EC2 autoscaling group`
-            * create `Elastic IP`
+  **NOTE**: you have to edit/create/recreate some items, create by wizard, because they are default:
+  * create `ECS service` `Autoscaling policies`
+  * recreate `EC2 launch configuration`
+  * create `Cloud watch` `alarms`
+  * edit `EC2 autoscaling group`
+  * create `Elastic IP`
 
-            Deletion of cluster, created by **wizard** will remove all created resource.<br/>
-            Deletion of cluster, created by **Second** method **will not delete** all those scaling groups, launch configurations etc.
+  Deletion of cluster, created by **wizard** will remove all created resource.<br/>
 ______________________________________________________________________
 
-        * Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)<br/>
-          This will create **ONLY** `ECS Cluster` item. No services, tasks, instances etc. You have to create them yourself.
+* Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)<br/>
+  This will create **ONLY** `ECS Cluster` item. No services, tasks, instances etc. You have to create them yourself.
+______________________________________________________________________
+  Deletion of cluster, created by **Second** method **will not delete** all those scaling groups, launch configurations etc.
+______________________________________________________________________
