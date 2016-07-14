@@ -1,7 +1,7 @@
 ## Cluster structure
 ![Cluster structure](https://github.com/valor-software/dynhap/blob/master/doc/img/CLUSTER1.png)
 
-## General AWS provisions
+## AWS basics
 
 ### Resources
 
@@ -29,7 +29,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 * [VPC](https://console.aws.amazon.com/vpc/home?region=us-east-1#) - Virtual Private Cloud
 
 
-## What.
+## Sequence of resources creation
 
   * `VPC` **or** use existing: ([creation guide](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), [getting started](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide), [user guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide))
   * `ECS Cluster`: ([creation](#there-are-2-ways-to-create-ecs-cluster))
