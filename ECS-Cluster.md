@@ -32,7 +32,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 ## What.
 
   * `VPC` **or** use existing: [creation guide](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), [getting started](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide), [user guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide)
-  * `ECS Cluster`
+  * `ECS Cluster`: [creation](#there-are-2-ways-to-create-ecs-cluster)
   * `EC2 launch configuration`: [creation guide](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-launch-config.html), [another one for pain lovers](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-lc-with-instanceID.html), [overview](http://docs.aws.amazon.com/autoscaling/latest/userguide/LaunchConfiguration.html)
   * `ECR repository`, upload `docker image`: [docs](http://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html)
   * `ECS task`: [docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-task-definition.html)
@@ -61,21 +61,16 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
   * `Autoscaling group`
   * `Launch configuration`
 
-_____________________________________________________________________
-
   **NOTE**: you have to edit/create/recreate some items, create by wizard, because they are default:
-  * create `ECS service` `Autoscaling policies`
-  * recreate `EC2 launch configuration`
-  * create `Cloud watch` `alarms`
-  * edit `EC2 autoscaling group`
-  * create `Elastic IP`
+    * create `ECS service` `Autoscaling policies`
+    * recreate `EC2 launch configuration`
+    * create `Cloud watch` `alarms`
+    * edit `EC2 autoscaling group`
+    * create `Elastic IP`
 
-  Deletion of cluster, created by **wizard** will remove all created resource.<br/>
-______________________________________________________________________
+    Deletion of cluster, created by **wizard** will remove all created resource.
 
 * Press `Create Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)<br/>
   This will create **ONLY** `ECS Cluster` item. No services, tasks, instances etc. You have to create them yourself.
-______________________________________________________________________
 
   Deletion of cluster, created this way **will not delete** all those scaling groups, launch configurations etc.
-______________________________________________________________________
