@@ -225,3 +225,15 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
     => SAVE
 
 * create `EC2 autoscaling group` [here](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:view=details)
+  Create an Auto Scaling group from an existing launch configuration -> select launch configuration you've created<rb/>
+  Select network and subnets => NEXT<br/>
+  Use scaling policies to adjust the capacity of this group:<br/>
+    Scale between 2 and 10 instances<br/>
+    Increase Group Size<br/>
+      Name: ecsEC2scaleUp<br/>
+      Execute policy when: ecsEC2ScaleUpMemoryReservation<br/>
+      Add 1 instances<br/>
+    Decrease Group Size<br/>
+      Name: ecsEC2scaleDown<br/>
+      Execute policy when: ecsEC2ScaleDownMemoryReservation<br/>
+      Remove 1 instances<br/>
