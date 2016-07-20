@@ -158,3 +158,50 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
      add port, exposed from `Web worker` docker container <br/>
    => REVIEW <br/>
    => CREATE LAUNCH CONFIGURATION
+
+* Create `Cloud watch` alarms [here](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#alarm:alarmFilter=ANY) <br/>
+  **(Let uor cluster name be 'ws-test')** <br/>
+  * ECS Metrics: ClusterName,ServiceName -> check `ws-test ws-test-service CPUUtilization` => NEXT <br/>
+    name: wsScaleDownCPUAlarm <br/>
+    is : < 5 <br/>
+    for: 1 <br/>
+    Period: 15 minutes <br/>
+    Statistic: Average <br/>
+    Delete `Notivication`<br/>
+    => Create
+
+   * ECS Metrics: ClusterName,ServiceName -> check `ws-test ws-test-service CPUUtilization` => NEXT <br/>
+    name:   wsScaleUpCPUAlarm <br/>
+    is : >= 70 <br/>
+    for: 2 <br/>
+    Period: 1 minutes <br/>
+    Statistic: Average <br/>
+    Delete `Notivication`<br/>
+    => Create
+
+   * ECS Metrics: ClusterName,ServiceName -> check `ws-test ws-test-service MemoryUtilization` => NEXT <br/>
+    name:    wsScaleUpMemory <br/>
+    is : > 75 <br/>
+    for: 2 <br/>
+    Period: 1 minutes <br/>
+    Statistic: Average <br/>
+    Delete `Notivication` <br/>
+    => Create
+
+   * ECS Metrics: ClusterName -> check `ws-test MemoryReservation` => NEXT <br/>
+    name:    ecsEC2ScaleUPMemoryReservation <br/>
+    is : >= 90 <br/>
+    for: 2 <br/>
+    Period: 1 minutes <br/>
+    Statistic: Average <br/>
+    Delete `Notivication` <br/>
+    => Create
+
+   * ECS Metrics: ClusterName -> check `ws-test MemoryReservation` => NEXT <br/>
+    name:    ecsEC2ScaleDownMemoryReservation <br/>
+    is : <= 40 <br/>
+    for: 2 <br/>
+    Period: 5 minutes <br/>
+    Statistic: Average <br/>
+    Delete `Notivication` <br/>
+    => Create
