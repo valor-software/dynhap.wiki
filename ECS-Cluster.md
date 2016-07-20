@@ -41,7 +41,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
   *  create `cloud watch` `alarms`: ([overview](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html), [creation](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/AlarmThatSendsEmail.html))
   * `ECS service` `autoscaling policies`: ([docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_autoscaling_tutorial.html#sas-tutorial-configure-autoscaling))
   * `EC2 autoscaling group`: ([docs](http://docs.aws.amazon.com/autoscaling/latest/userguide/WhatIsAutoScaling.html), [creation](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-asg.html))
-  * create `Elastic IP` and associate with: ([docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html), [allocation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating), [association](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-associating))
+  * allocate and associate `Elastic IP`: ([docs](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html), [allocation](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-allocating), [association](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html#using-instance-addressing-eips-associating))
 
 ### There are 2 ways to create ECS cluster:
 
@@ -67,7 +67,7 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
     * recreate `EC2 launch configuration`
     * create `Cloud watch` `alarms`
     * edit `EC2 autoscaling group`
-    * create `Elastic IP`
+    * allocate `Elastic IP`
 
     Deletion of cluster, created by **wizard** will remove all created resource.
 
@@ -225,15 +225,20 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
     => SAVE
 
 * create `EC2 autoscaling group` [here](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:view=details)
-  Create an Auto Scaling group from an existing launch configuration -> select launch configuration you've created<rb/>
-  Select network and subnets => NEXT<br/>
-  Use scaling policies to adjust the capacity of this group:<br/>
-    Scale between 2 and 10 instances<br/>
-    Increase Group Size<br/>
-      Name: ecsEC2scaleUp<br/>
-      Execute policy when: ecsEC2ScaleUpMemoryReservation<br/>
-      Add 1 instances<br/>
-    Decrease Group Size<br/>
-      Name: ecsEC2scaleDown<br/>
-      Execute policy when: ecsEC2ScaleDownMemoryReservation<br/>
-      Remove 1 instances<br/>
+
+  Create an Auto Scaling group from an existing launch configuration -> select launch configuration you've created<br/>
+&nbsp;&nbsp;  Select network and subnets => NEXT<br/>
+&nbsp;&nbsp;  Use scaling policies to adjust the capacity of this group:<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;  Scale between 2 and 10 instances<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;  Increase Group Size<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Name: ecsEC2scaleUp<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Execute policy when: ecsEC2ScaleUpMemoryReservation<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Add 1 instances<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;  Decrease Group Size<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Name: ecsEC2scaleDown<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Execute policy when: ecsEC2ScaleDownMemoryReservation<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  Remove 1 instances<br/>
+&nbsp;&nbsp; => REVIEW
+&nbsp;&nbsp; => CREATE
+
+* allocate and associate Elastic IP [here](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Addresses:sort=publicIp)
