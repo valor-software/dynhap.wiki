@@ -87,32 +87,31 @@ Another on will serve web worker docker containers. All that autoscaling activit
 
 * Check that ECR for your image is available or create new ([console](https://console.aws.amazon.com/ecs/home?region=us-east-1#/repositories)), copy `Repository URL` from creation form. => `NEXT`
   Remember all/copy steps, provided on this page. => `DONE`
-* Use this Dockerfile to create image https://github.com/valor-software/dynhap
+* Use this Dockerfile to create image https://github.com/valor-software/dynhap <br/>
   Clone repository, cd into and do 'docker build -t image_name:image_label .' Use copied from previous step `Repository URL` as image name (without protocol part e.g. `https://`). If 'image_label' is not provided default 'latest' will be used.
 * Push created image to ECR.
-* Crate cluster, task, service ([consle](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun))
-  `Task` parameters:
-     Image name           : Last part of ECR image name (split by `/`)
-     Maximum memory       : 950
+* Crate cluster, task, service ([consle](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun)) <br/>
+  `Task` parameters: <br/>
+     Image name           : Last part of ECR image name (split by `/`) <br/>
+     Maximum memory       : 950 <br/>
      Port mappings        : 80->80, 6379->6379, 8099->8099
 
-
-  `Advanced`:
-     CPU units    : 1000
-     Entry point  : Set blank
-     Command      : Set blank
-     Ulimits      : NOFILE 100000
+  `Advanced`:  <br/>
+     CPU units    : 1000  <br/>
+     Entry point  : Set blank <br/>
+     Command      : Set blank <br/>
+     Ulimits      : NOFILE 100000  <br/>
   => `NEXT`
 
-* Service configuration:
-  Desired number of tasks    : 1
-  Elastic load balancing     : No ELB
+* Service configuration:  <br/>
+  Desired number of tasks    : 1 <br/>
+  Elastic load balancing     : No ELB <br/>
  => `NEXT`
 
-* Configure `EC2` instances:
-  EC2 instance type    : t2.micro
-  Number of instances  : 1
-  Key pair             : Create new or select existing
- => `NEXT`
- => `Review & launch`
+* Configure `EC2` instances: <br/>
+  EC2 instance type    : t2.micro <br/>
+  Number of instances  : 1 <br/>
+  Key pair             : Create new or select existing <br/>
+ => `NEXT` <br/>
+ => `Review & launch` <br/>
  => `Launch instance & run service`
