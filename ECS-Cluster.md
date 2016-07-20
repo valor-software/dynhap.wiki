@@ -151,7 +151,27 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
   Advanced:<br/>
     IP Address Type   : Assign a public IP address to every instance. <br/>
     User data:
-        ????? <br/>
+```
+#!/bin/bash
+echo ECS_CLUSTER=ws-test >> /etc/ecs/ecs.config
+
+echo -e "net.ipv4.ip_forward = 1\n
+net.ipv4.tcp_syncookies = 0\n
+fs.file-max = 1000000\n
+fs.nr_open = 1000000\n
+net.ipv4.netfilter.ip_conntrack_max = 1048576\n
+net.nf_conntrack_max = 1048576\n
+net.netfilter.nf_conntrack_max = 256000" >> /etc/sysctl.conf
+
+echo -e "#!/bin/bash\n
+while true; do\n
+  /bin/sleep 5\n
+  /sbin/sysctl -p\n
+done" > /usr/local/bin/sysctl_apply.sh
+chmod +x /usr/local/bin/sysctl_apply.sh
+echo "/usr/local/bin/sysctl_apply.sh &" >> /etc/rc.local
+/etc/rc.local &
+```
     => NEXT <br/>
     => NEXT <br/>
    Create new security group <br/>
