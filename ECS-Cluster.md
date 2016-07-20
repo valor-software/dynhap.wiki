@@ -160,7 +160,7 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
    => CREATE LAUNCH CONFIGURATION
 
 * Create `Cloud watch` alarms [here](https://console.aws.amazon.com/cloudwatch/home?region=us-east-1#alarm:alarmFilter=ANY) <br/>
-  **(Let uor cluster name be 'ws-test')** <br/>
+  **(Let cluster name is 'ws-test')** <br/>
   * ECS Metrics: ClusterName,ServiceName -> check `ws-test ws-test-service CPUUtilization` => NEXT <br/>
     name: wsScaleDownCPUAlarm <br/>
     is : < 5 <br/>
