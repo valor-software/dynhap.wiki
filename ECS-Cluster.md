@@ -120,6 +120,33 @@ Another on will serve web worker docker containers. All that autoscaling activit
 
 After `HAProxy` cluster has being created, configure `Web worker` one.
 
+**NOTE**<br/>
+Creating docker image use next script as image `Entry point`:<br/>
+**run.sh**<br/>
+```bash
+#!/bin/bash -e
+
+HAPROXY_REG_PORT=${HAPROXY_REG_PORT:-6379};
+
+IPBOT_ADDRESS=${IPBOT_ADDRESS:-$HAPROXY_REG_ADDRESS}
+IPBOT_PORT=${IPBOT_PORT:-8099}
+HA_REG_EXPIRE=${HA_REG_EXPIRE:-60}
+NODE_PORT=${NODE_PORT:-3000}
+
+if [[ $HAPROXY_REG_ADDRESS == "" ]]; then
+    >&2 echo "!!!  ERROR: HAPROXY_REG_ADDRESS environment variable should be set"
+    exit 1;
+fi
+
+/usr/bin/forever start server.js
+while true; do
+    MYIP=$(curl $IPBOT_ADDRESS:$IPBOT_PORT 2>/dev/null)
+    redis-cli -h $HAPROXY_REG_ADDRESS -p $HAPROXY_REG_PORT setex /upstreams/$HOSTNAME $(expr $HA_REG_EXPIRE + 1) "$MYIP $MYIP:$NODE_PORT"
+    sleep $HA_REG_EXPIRE
+done
+```
+**This make container able to register itself in HAProxy**
+
 * Create `ECR` repository and upload docker image
 * Register new `ECS Task` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/taskDefinitions) <br/>
   => ADD CONTAINER
@@ -151,7 +178,7 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
   Advanced:<br/>
     IP Address Type   : Assign a public IP address to every instance. <br/>
     User data:
-```
+```bash
 #!/bin/bash
 echo ECS_CLUSTER=ws-test >> /etc/ecs/ecs.config
 
