@@ -205,3 +205,23 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
     Statistic: Average <br/>
     Delete `Notivication` <br/>
     => Create
+
+* configure `ECS service autoscaling policies` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters) <br/>
+  Enter your webworker cluster and it's service => UPDATE => Configure Service Auto Scaling<br/>
+  Add policies:<br/>
+    name: wsScaleUpPolicyCPU<br/>
+    Choose an existing Alarm: wsScaleUpCPUAlarm<br/>
+    Add 1 tasks<br/>
+    => SAVE
+
+    name: wsScaleDownCPUPolicy<br/>
+    Choose an existing Alarm: wsScaleDownCPUAlarm<br/>
+    Set to 1 tasks<br/>
+    => SAVE
+
+    name: wsScaleUpPolicyMemory
+    Choose an existing Alarm: wsScaleUpMemory<br/>
+    Add 1 tasks<br/>
+    => SAVE
+
+* create `EC2 autoscaling group` [here](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#AutoScalingGroups:view=details)
