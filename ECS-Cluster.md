@@ -76,8 +76,24 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 
   Deletion of cluster, created this way **will not delete** all those scaling groups, launch configurations etc.
 
+
 ## Cluster configuration
 
   In this topic we will configure two bounded cluster.
-First cluster will serve HAProxy docker container. It has no neither `ECS Service`, nor `EC2` autoscaling.
+First cluster will serve HAProxy docker container. It has neither `ECS Service`, nor `EC2` autoscaling.
 Another on will serve web worker docker containers. All that autoscaling activities and related resources will be configured for this cluster.
+
+###HAProxy
+
+* Check that ECR for your image is available or create new ([console](https://console.aws.amazon.com/ecs/home?region=us-east-1#/repositories)), copy `Repository URL` from creation form. => `NEXT`
+  Remember all/copy steps, provided on this page. => `DONE`
+* Use this Dockerfile to create image https://github.com/valor-software/dynhap
+  Clone repository, cd into and do 'docker build -t image_name:image_label .' Use copied from previous step `Repository URL` as image name (without protocol part e.g. `https://`). If 'image_label' is not provided default 'latest' will be used.
+* Push created image to ECR.
+* Create `ECS Task` definition with previously pushed `ECR image`
+  Parameters:
+     Expose ports : 80, 6379, 8099
+     CPU units    : 1000
+     Memory       : 950
+  Advanced:
+     Ulimits      : Soft limit 100000; Hard limit 100000
