@@ -115,3 +115,14 @@ Another on will serve web worker docker containers. All that autoscaling activit
  => `NEXT` <br/>
  => `Review & launch` <br/>
  => `Launch instance & run service`
+
+###Web worker
+
+After `HAProxy` cluster created configure `Web worker` one.
+
+* Create `ECR` repository and upload docker image
+* Register new `ECS Task` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/taskDefinitions) <br/>
+  Parameters:
+     CPU units   :  1000
+     Memory      :  950
+     Expose port :  ?
