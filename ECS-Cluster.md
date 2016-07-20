@@ -199,8 +199,8 @@ chmod +x /usr/local/bin/sysctl_apply.sh
 echo "/usr/local/bin/sysctl_apply.sh &" >> /etc/rc.local
 /etc/rc.local &
 ```
-    => NEXT <br/>
-    => NEXT <br/>
+  => NEXT <br/>
+  => NEXT <br/>
 
    Create new security group <br/>
      add port, exposed from `Web worker` docker container <br/>
