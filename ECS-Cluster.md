@@ -132,4 +132,13 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
      CPU units           : 1000 <br/>
      Entry point         : set blank <br/>
      Command             : set blank <br/>
-     Env Variables       : HAPROXY_REG_ADDRESS -> ip_addres of HAProxy cluster EC2 instance <br/>
+     Env Variables       : HAPROXY_REG_ADDRESS -> ip_addres of `HAProxy cluster EC2 instance` <br/>
+  => CREATE
+
+* Create `ECS Cluster` [here](https://console.aws.amazon.com/ecs/home?region=us-east-1#/clusters)
+* Enter cluster and create `Service` <br/>
+  Parameters: <br/>
+     Number of tasks          : 1 <br/>
+     Minimum healthy percent  : 100 <br/>
+     Maximum percent          : 200 <br/>
+ => CREATE
