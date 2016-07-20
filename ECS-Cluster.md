@@ -33,11 +33,11 @@ Thus, we have to scale up `EC2` instances before scaling up `ECS` Service.
 
   * `VPC` **or** use existing: ([creation guide](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide/getting-started-create-vpc.html), [getting started](http://docs.aws.amazon.com/AmazonVPC/latest/GettingStartedGuide), [user guide](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide))
   * `Security group` (Cloud firewall) ([Basics](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html#VPCSecurityGroups), [creation](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html#CreatingSecurityGroups), [rules](http://docs.aws.amazon.com/AmazonVPC/latest/UserGuide/VPC_SecurityGroups.html#AddRemoveRules))
-  * `ECS Cluster`: ([creation](#there-are-2-ways-to-create-ecs-cluster))
-  * `EC2 launch configuration`: ([creation guide](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-launch-config.html), [another one for pain lovers](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-lc-with-instanceID.html), [overview](http://docs.aws.amazon.com/autoscaling/latest/userguide/LaunchConfiguration.html))
   * `ECR repository`, upload `docker image`: ([docs](http://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html))
   * `ECS task`: ([docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_defintions.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-task-definition.html))
+  * `ECS Cluster`: ([creation](#there-are-2-ways-to-create-ecs-cluster))
   * `ECS service`: ([docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_services.html), [creation](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/create-service.html))
+  * `EC2 launch configuration`: ([creation guide](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-launch-config.html), [another one for pain lovers](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-lc-with-instanceID.html), [overview](http://docs.aws.amazon.com/autoscaling/latest/userguide/LaunchConfiguration.html))
   *  create `cloud watch` `alarms`: ([overview](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/WhatIsCloudWatch.html), [creation](http://docs.aws.amazon.com/AmazonCloudWatch/latest/DeveloperGuide/AlarmThatSendsEmail.html))
   * `ECS service` `autoscaling policies`: ([docs](http://docs.aws.amazon.com/AmazonECS/latest/developerguide/service_autoscaling_tutorial.html#sas-tutorial-configure-autoscaling))
   * `EC2 autoscaling group`: ([docs](http://docs.aws.amazon.com/autoscaling/latest/userguide/WhatIsAutoScaling.html), [creation](http://docs.aws.amazon.com/autoscaling/latest/userguide/create-asg.html))
