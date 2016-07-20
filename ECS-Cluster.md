@@ -142,3 +142,19 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
      Minimum healthy percent  : 100 <br/>
      Maximum percent          : 200 <br/>
  => CREATE
+
+* Create `EC2 launch configuration` [here](https://console.aws.amazon.com/ec2/autoscaling/home?region=us-east-1#LaunchConfigurations:) <br/>
+  Image         : Amazon Linux AMI 2016.03.3 (HVM), SSD Volume Type => NEXT <br/>
+  Instance type : t2.micro => NEXT
+ `Request Spot Instances` - leave blank <br/>
+  Set `Enable CloudWatch detailed monitoring` <br/>
+  Advanced:<br/>
+    IP Address Type   : Assign a public IP address to every instance. <br/>
+    User data:
+        ????? <br/>
+    => NEXT <br/>
+    => NEXT <br/>
+   Create new security group <br/>
+     add port, exposed from `Web worker` docker container <br/>
+   => REVIEW <br/>
+   => CREATE LAUNCH CONFIGURATION
