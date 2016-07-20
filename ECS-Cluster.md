@@ -90,10 +90,29 @@ Another on will serve web worker docker containers. All that autoscaling activit
 * Use this Dockerfile to create image https://github.com/valor-software/dynhap
   Clone repository, cd into and do 'docker build -t image_name:image_label .' Use copied from previous step `Repository URL` as image name (without protocol part e.g. `https://`). If 'image_label' is not provided default 'latest' will be used.
 * Push created image to ECR.
-* Create `ECS Task` definition with previously pushed `ECR image`
-  Parameters:
-     Expose ports : 80, 6379, 8099
+* Crate cluster, task, service ([consle](https://console.aws.amazon.com/ecs/home?region=us-east-1#/firstRun))
+  `Task` parameters:
+     Image name           : Last part of ECR image name (split by `/`)
+     Maximum memory       : 950
+     Port mappings        : 80->80, 6379->6379, 8099->8099
+
+
+  `Advanced`:
      CPU units    : 1000
-     Memory       : 950
-  Advanced:
-     Ulimits      : Soft limit 100000; Hard limit 100000
+     Entry point  : Set blank
+     Command      : Set blank
+     Ulimits      : NOFILE 100000
+  => `NEXT`
+
+* Service configuration:
+  Desired number of tasks    : 1
+  Elastic load balancing     : No ELB
+ => `NEXT`
+
+* Configure `EC2` instances:
+  EC2 instance type    : t2.micro
+  Number of instances  : 1
+  Key pair             : Create new or select existing
+ => `NEXT`
+ => `Review & launch`
+ => `Launch instance & run service`
