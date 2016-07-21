@@ -122,7 +122,7 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
 
 **NOTE**<br/>
 Creating docker image use next script as image `Entry point`:<br/>
-**run.sh**<br/>
+**docker_run.sh**<br/>
 ```bash
 #!/bin/bash -e
 
@@ -138,12 +138,21 @@ if [[ $HAPROXY_REG_ADDRESS == "" ]]; then
     exit 1;
 fi
 
-/usr/bin/forever start server.js
-while true; do
+register_us(){
+  while true; do
+    set +e
     MYIP=$(curl $IPBOT_ADDRESS:$IPBOT_PORT 2>/dev/null)
-    redis-cli -h $HAPROXY_REG_ADDRESS -p $HAPROXY_REG_PORT setex /upstreams/$HOSTNAME $(expr $HA_REG_EXPIRE + 1) "$MYIP $MYIP:$NODE_PORT"
+    if [[ ${MYIP} != "" ]]; then
+      echo "Empty"
+      redis-cli -h $HAPROXY_REG_ADDRESS -p $HAPROXY_REG_PORT setex /upstreams/$HOSTNAME $(expr $HA_REG_EXPIRE + 1) "$MYIP $MYIP:$NODE_PORT"
+    fi
     sleep $HA_REG_EXPIRE
-done
+  done
+}
+
+register_us &
+
+/usr/bin/forever -m 50 --minUptime 500 --spinSleepTime 1000 server.js
 ```
 **This make container able to register itself in HAProxy**
 
