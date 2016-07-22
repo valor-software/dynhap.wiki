@@ -123,36 +123,48 @@ After `HAProxy` cluster has being created, configure `Web worker` one.
 **NOTE**<br/>
 Creating docker image use next script as image `Entry point`:<br/>
 **docker_run.sh**<br/>
-```bash
-#!/bin/bash -e
+```javascript
+#!/usr/bin/env node
 
-HAPROXY_REG_PORT=${HAPROXY_REG_PORT:-6379};
+'use strict';
 
-IPBOT_ADDRESS=${IPBOT_ADDRESS:-$HAPROXY_REG_ADDRESS}
-IPBOT_PORT=${IPBOT_PORT:-8099}
-HA_REG_EXPIRE=${HA_REG_EXPIRE:-60}
-NODE_PORT=${NODE_PORT:-3000}
+const shell = require('shelljs');
+const spawn = require('child_process').spawn;
 
-if [[ $HAPROXY_REG_ADDRESS == "" ]]; then
-    >&2 echo "!!!  ERROR: HAPROXY_REG_ADDRESS environment variable should be set"
-    exit 1;
-fi
+const HAPROXY_REG_ADDRESS = process.env.HAPROXY_REG_ADDRESS;
 
-register_us(){
-  while true; do
-    set +e
-    MYIP=$(curl $IPBOT_ADDRESS:$IPBOT_PORT 2>/dev/null)
-    if [[ ${MYIP} != "" ]]; then
-      echo "Empty"
-      redis-cli -h $HAPROXY_REG_ADDRESS -p $HAPROXY_REG_PORT setex /upstreams/$HOSTNAME $(expr $HA_REG_EXPIRE + 1) "$MYIP $MYIP:$NODE_PORT"
-    fi
-    sleep $HA_REG_EXPIRE
-  done
-}
+if (HAPROXY_REG_ADDRESS == ''){
+    console.log('!!!  ERROR: HAPROXY_REG_ADDRESS environment variable should be set');
+    process.exit(1);
+};
 
-register_us &
+const HAPROXY_REG_PORT = process.env.HAPROXY_REG_PORT || 6379;
+const IPBOT_ADDRESS = process.env.IPBOT_ADDRESS || HAPROXY_REG_ADDRESS;
+const IPBOT_PORT = process.env.IPBOT_PORT || 8099;
+const HA_REG_EXPIRE = process.env.HA_REG_EXPIRE || 60;
+const NODE_PORT = process.env.NODE_PORT || 3000;
 
-/usr/bin/forever -m 50 --minUptime 500 --spinSleepTime 1000 server.js
+
+const forever = spawn('/usr/bin/forever', ['-m', 10, '--minUptime', 500, '--spinSleepTime', 600, 'server.js'],  {silent:true});
+
+function register_us(){
+  while (1){
+    let myip = shell.exec(`/usr/bin/curl ${IPBOT_ADDRESS}:${IPBOT_PORT} 2>/dev/null`);
+    if (myip.code == ''){
+      let ip = myip.stdout;
+    shell.exec(`/usr/bin/redis-cli -h ${HAPROXY_REG_ADDRESS} -p ${HAPROXY_REG_PORT} setex /upstreams/${process.env.HOSTNAME}  ${HA_REG_EXPIRE + 1} ${ip} ${ip}:${NODE_PORT}`,  {silent:true});
+    };
+
+    if (shell.exec('/usr/bin/forever list | /bin/grep STOPPED | wc -l',  {silent:true}).stdout != 0) {
+        forever.kill();
+        process.exit(1);
+    };
+
+    shell.exec('sleep 2');
+  };
+};
+
+register_us();
 ```
 **This make container able to register itself in HAProxy**
 
