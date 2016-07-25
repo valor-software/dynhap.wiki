@@ -320,7 +320,7 @@ When you need to update image you have to apply follow steps:
   * `docker login` to Amazon
   * `docker build` image with proper image name (`ECR` repository URL without protocol part)
   * `docker push` <br/>
-  **NOTE:** please, use incremental integer as image label to have versioning abilities.
+  **use incremental integer as image label to have versioning abilities**
 * Go to `ECS` console [task definitions](https://console.aws.amazon.com/ecs/home?region=us-east-1#/taskDefinitions)
 * Select corresponding task and press `Create new revision`
 * In `Container definitions` table click on corresponding container name
