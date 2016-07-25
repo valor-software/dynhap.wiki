@@ -324,7 +324,7 @@ When you need to update image you have to apply follow steps:
 * Go to `ECS` console [task definitions](https://console.aws.amazon.com/ecs/home?region=us-east-1#/taskDefinitions)
 * Select corresponding task and press `Create new revision`
 * In `Container definitions` table click on corresponding container name
-* Change `image*` textbox to indicate proper image and label (actually, change label part) and => UPDATE => CREATE
+* Change `image*` textbox to indicate proper image and label (actually, change label part) => UPDATE => CREATE
 * Go to your cluster's `Services`, click on your service and press `Update`
 * With `Task Definition` select new revision of task to serve => UPDATE SERVICE
-* Wait, until container will be recreated.
+* Wait, till container will be recreated.
