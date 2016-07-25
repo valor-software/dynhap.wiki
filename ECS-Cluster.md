@@ -318,7 +318,7 @@ When you need to update image you have to apply follow steps:
 
 * Push new image version to `ECR`
   * `docker login` to Amazon
-  * `docker build` image with proper image name (`ECR` repository URL without protocol part)
+  * `docker build` image with proper image name (`ECR` repository URL without protocol part)<br/>
     **use incremental integer as image label to have versioning abilities**
   * `docker push` <br/>
 * Go to `ECS` console [task definitions](https://console.aws.amazon.com/ecs/home?region=us-east-1#/taskDefinitions)
