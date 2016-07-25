@@ -311,3 +311,20 @@ echo "/usr/local/bin/sysctl_apply.sh &" >> /etc/rc.local
 &nbsp;&nbsp; => CREATE
 
 * allocate and associate Elastic IP [here](https://console.aws.amazon.com/ec2/v2/home?region=us-east-1#Addresses:sort=publicIp)
+
+## Updating image
+
+When you need to update image you have to apply follow steps:
+
+* Push new image version to `ECR`
+  * `docker login` to Amazon
+  * `docker build` image with proper image name (`ECR` repository URL without protocol part)
+  * `docker push` <br/>
+  **NOTE:** please, use incremental integer as image label to have versioning abilities.
+* Go to `ECS` console [task definitions](https://console.aws.amazon.com/ecs/home?region=us-east-1#/taskDefinitions)
+* Select corresponding task and press `Create new revision`
+* In `Container definitions` table click on corresponding container name
+* Change `image*` textbox to indicate proper image and label (actually, change label part) and => UPDATE => CREATE
+* Go to your cluster's `Services`, click on your service and press `Update`
+* With `Task Definition` select new revision of task to serve => UPDATE SERVICE
+* Wait, until container will be recreated.
