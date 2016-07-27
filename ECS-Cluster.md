@@ -149,10 +149,10 @@ const forever = spawn('/usr/bin/forever', ['-m', 10, '--minUptime', 500, '--spin
 
 function register_us(){
   while (1){
-    let myip = shell.exec(`/usr/bin/curl ${IPBOT_ADDRESS}:${IPBOT_PORT} 2>/dev/null`);
+    let myip = shell.exec('/usr/bin/curl http://169.254.169.254/latest/meta-data/local-ipv4' 2>/dev/null)
     if (myip.code == ''){
       let ip = myip.stdout;
-    shell.exec(`/usr/bin/redis-cli -h ${HAPROXY_REG_ADDRESS} -p ${HAPROXY_REG_PORT} setex /upstream/${SERVICE_NAME}/${process.env.HOSTNAME}  ${HA_REG_EXPIRE + 1} ${ip} ${ip}:${NODE_PORT}`,  {silent:true});
+      shell.exec(`/usr/bin/redis-cli -h ${HAPROXY_REG_ADDRESS} -p ${HAPROXY_REG_PORT} setex /upstream/${SERVICE_NAME}/${process.env.HOSTNAME}  ${HA_REG_EXPIRE + 1} ${ip} ${ip}:${NODE_PORT}`,  {silent:true});
     };
 
     if (shell.exec('/usr/bin/forever list | /bin/grep STOPPED | wc -l',  {silent:true}).stdout != 0) {
