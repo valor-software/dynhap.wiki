@@ -143,7 +143,7 @@ const IPBOT_ADDRESS = process.env.IPBOT_ADDRESS || HAPROXY_REG_ADDRESS;
 const IPBOT_PORT = process.env.IPBOT_PORT || 8099;
 const HA_REG_EXPIRE = process.env.HA_REG_EXPIRE || 60;
 const NODE_PORT = process.env.NODE_PORT || 3000;
-
+const SERVICE_NAME = process.env.SERVICE_NAME || 'default';
 
 const forever = spawn('/usr/bin/forever', ['-m', 10, '--minUptime', 500, '--spinSleepTime', 600, 'server.js'],  {silent:true});
 
@@ -152,7 +152,7 @@ function register_us(){
     let myip = shell.exec(`/usr/bin/curl ${IPBOT_ADDRESS}:${IPBOT_PORT} 2>/dev/null`);
     if (myip.code == ''){
       let ip = myip.stdout;
-    shell.exec(`/usr/bin/redis-cli -h ${HAPROXY_REG_ADDRESS} -p ${HAPROXY_REG_PORT} setex /upstreams/${process.env.HOSTNAME}  ${HA_REG_EXPIRE + 1} ${ip} ${ip}:${NODE_PORT}`,  {silent:true});
+    shell.exec(`/usr/bin/redis-cli -h ${HAPROXY_REG_ADDRESS} -p ${HAPROXY_REG_PORT} setex /upstream/${SERVICE_NAME}/${process.env.HOSTNAME}  ${HA_REG_EXPIRE + 1} ${ip} ${ip}:${NODE_PORT}`,  {silent:true});
     };
 
     if (shell.exec('/usr/bin/forever list | /bin/grep STOPPED | wc -l',  {silent:true}).stdout != 0) {
